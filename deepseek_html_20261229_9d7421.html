@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📷 CameraMaster Pro – Học Máy Ảnh, Đánh Giá & So Sánh</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-2: #111827;
+      --card: rgba(22, 30, 49, 0.78);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #ff6b6b;
+      --secondary: #4ecdc4;
+      --accent: #feca57;
+      --purple: #a855f7;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-2: #e9eff8;
+      --card: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 107, 107, 0.18), transparent 35%),
+        radial-gradient(circle at 90% 15%, rgba(78, 205, 196, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+      padding-bottom: 60px;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 15, 25, 0.78);
+      border-bottom: 1px solid var(--card-border);
+    }
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #4ecdc4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+    .brand-icon {
+      font-size: 1.7rem;
+      -webkit-text-fill-color: initial;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5));
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.22s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff6b6b, #a855f7);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.35);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      transition: 0.2s;
+    }
+    .icon-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.14), rgba(168, 85, 247, 0.2)),
+        var(--card);
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, #feca57, #4ecdc4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="light"] .hero h1 {
+      background: linear-gradient(90deg, #b91c1c, #d97706, #0f766e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preview-stage {
+      position: relative;
+      height: 310px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      background: #050811;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, filter 0.2s;
+    }
+    .scene-sun {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff7d6, #feca57 55%, #ff6b6b 100%);
+      box-shadow: 0 0 60px #feca57;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+    .scene-mountain {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 45%;
+      background: linear-gradient(180deg, #1e293b, #090d16);
+      clip-path: polygon(0 45%, 22% 10%, 45% 50%, 70% 5%, 100% 45%, 100% 100%, 0 100%);
+      z-index: 3;
+    }
+    .scene-runner {
+      position: absolute;
+      bottom: 40%;
+      left: 42%;
+      font-size: 2.4rem;
+      z-index: 4;
+      transition: all 0.2s;
+      filter: drop-shadow(0 0 8px #4ecdc4);
+    }
+    .noise-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+    .exposure-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 6;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Quiz */
+    .subnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sub-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .sub-btn.active {
+      background: linear-gradient(135deg, #4ecdc4, #38bdf8);
+      color: #06101c;
+      border-color: transparent;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #4ecdc4);
+      transition: width 0.3s;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateX(6px);
+      border-color: var(--secondary);
+      background: rgba(78, 205, 196, 0.12);
+    }
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.25);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(254, 202, 87, 0.12);
+      border-left: 4px solid var(--accent);
+      display: none;
+    }
+    .explanation.show { display: block; }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b6b, #a855f7);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.3);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #fff;
+    }
+
+    /* Flashcard */
+    .flashcard-wrap {
+      perspective: 1200px;
+      max-width: 620px;
+      margin: 0 auto 20px;
+      height: 280px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-wrap.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: var(--shadow);
+    }
+    .flashcard-front {
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(168, 85, 247, 0.25)), var(--bg-2);
+    }
+    .flashcard-back {
+      background: linear-gradient(135deg, rgba(78, 205, 196, 0.25), rgba(56, 189, 248, 0.25)), var(--bg-2);
+      transform: rotateY(180deg);
+    }
+
+    /* Game */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 14px 20px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .timer-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #feca57, #ef4444);
+      transition: width 0.25s linear;
+    }
+
+    /* Cameras & Articles */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chip {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #111;
+      border-color: transparent;
+    }
+
+    .camera-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .camera-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .camera-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--secondary);
+      box-shadow: 0 12px 26px rgba(78, 205, 196, 0.18);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .badge-hot { background: #ff6b6b; color: #fff; }
+    .badge-new { background: #4ecdc4; color: #06201e; }
+    .badge-pro { background: #a855f7; color: #fff; }
+    .badge-vlog { background: #feca57; color: #1f1600; }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .spec-pill {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--card-border);
+    }
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+    }
+    .pros { color: #86efac; background: rgba(34,197,94,0.1); padding: 8px; border-radius: 10px; }
+    .cons { color: #fca5a5; background: rgba(239,68,68,0.1); padding: 8px; border-radius: 10px; }
+
+    /* Sensor & Type Guide */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .type-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    /* Comparison */
+    .compare-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .compare-selectors { grid-template-columns: 1fr; }
+    }
+    select, textarea, input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #f3f4f6;
+      border: 1px solid var(--card-border);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    [data-theme="light"] select,
+    [data-theme="light"] textarea,
+    [data-theme="light"] input[type="password"],
+    [data-theme="light"] input[type="text"] {
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--card-border);
+      text-align: left;
+    }
+    .compare-table th {
+      background: rgba(255, 255, 255, 0.07);
+      font-weight: 800;
+    }
+    .win {
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    /* Custom Data & Report */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 999;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand" onclick="switchTab('home')">
+      <span class="brand-icon">📷</span>
+      <span>CameraMaster Pro</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 Tổng quan & Mô phỏng</button>
+      <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">🧠 Học tập & Game</button>
+      <button class="tab-btn" data-tab="cameras" onclick="switchTab('cameras')">🔥 Máy ảnh mới & Bài viết</button>
+      <button class="tab-btn" data-tab="compare" onclick="switchTab('compare')">⚖️ So sánh chi tiết</button>
+      <button class="tab-btn" data-tab="data" onclick="switchTab('data')">📊 Báo cáo & Dữ liệu</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= TAB 1: HOME & SIMULATOR ================= -->
+  <section id="tab-home" class="section active">
+    <div class="card hero">
+      <h1>📷 Học Máy Ảnh Thông Minh: ISO – Khẩu Độ – Tốc Độ</h1>
+      <p style="color: var(--muted); max-width: 780px;">
+        Nền tảng học nhiếp ảnh kết hợp mô phỏng phơi sáng trực quan, luyện trắc nghiệm, flashcard, game tốc độ và cập nhật xu hướng máy ảnh mới nhất.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="statScore">0%</div>
+          <div class="stat-label">Điểm trắc nghiệm gần nhất</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statCardsLearned">0/10</div>
+          <div class="stat-label">Flashcard đã lật</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statGameHigh">0</div>
+          <div class="stat-label">Kỷ lục Game nhanh</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statBankCount">15</div>
+          <div class="stat-label">Câu hỏi trong ngân hàng</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom: 14px;">🎛️ Mô phỏng Tam giác phơi sáng (Exposure Triangle)</h2>
+      <p style="color: var(--muted); margin-bottom: 18px;">
+        Kéo các thanh trượt để xem ảnh hưởng của <b>ISO</b> (độ nhiễu), <b>Khẩu độ</b> (độ sáng & làm mờ hậu cảnh) và <b>Tốc độ màn trập</b> (độ nhòe chuyển động) lên bức ảnh.
+      </p>
+
+      <div class="sim-grid">
+        <div>
+          <div class="slider-group">
+            <label>
+              <span>🔆 ISO (Độ nhạy sáng)</span>
+              <span id="valISO" style="color: var(--accent);">ISO 400</span>
+            </label>
+            <input type="range" id="simISO" min="100" max="12800" step="100" value="400" oninput="updateSimulator()" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>🔘 Khẩu độ (Aperture)</span>
+              <span id="valAperture" style="color: var(--secondary);">f/2.8</span>
+            </label>
+            <input type="range" id="simAperture" min="1" max="22" step="0.5" value="2.8" oninput="updateSimulator()" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>⏱️ Tốc độ màn trập (Shutter)</span>
+              <span id="valShutter" style="color: var(--primary);">1/125s</span>
+            </label>
+            <input type="range" id="simShutter" min="1" max="100" step="1" value="60" oninput="updateSimulator()" />
+          </div>
+        </div>
+
+        <div class="preview-stage" id="simStage">
+          <div class="exposure-badge" id="simBadge">Phơi sáng chuẩn ✅</div>
+          <div class="scene-sun" id="simSun"></div>
+          <div class="scene-runner" id="simRunner">🏃</div>
+          <div class="scene-mountain"></div>
+          <div class="noise-overlay" id="simNoise"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: LEARN (QUIZ, FLASHCARD, GAME) ================= -->
+  <section id="tab-learn" class="section">
+    <div class="card">
+      <div class="subnav">
+        <button class="sub-btn active" data-sub="quiz" onclick="switchSub('quiz')">📝 Trắc nghiệm</button>
+        <button class="sub-btn" data-sub="flashcard" onclick="switchSub('flashcard')">🃏 Flashcard</button>
+        <button class="sub-btn" data-sub="game" onclick="switchSub('game')">⚡ Game nhanh</button>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="sub-quiz">
+        <div class="quiz-header">
+          <div style="font-weight: 800; font-size: 1.1rem;" id="quizCounter">Câu 1/15</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Làm lại</button>
+            <button class="btn btn-primary" onclick="exportReport()">📥 Xuất báo cáo</button>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <div class="question-text" id="quizQuestion">Đang tải câu hỏi...</div>
+        <div class="options-grid" id="quizOptions"></div>
+
+        <div class="explanation" id="quizExplanation">
+          <strong>💡 Giải thích:</strong> <span id="quizExpText"></span>
+        </div>
+
+        <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn btn-secondary" onclick="prevQuestion()">⬅️ Câu trước</button>
+          <span id="quizScoreLive" style="font-weight: 700; color: var(--accent);">Đúng: 0/0</span>
+          <button class="btn btn-primary" onclick="nextQuestion()">Câu tiếp ➡️</button>
+        </div>
+      </div>
+
+      <!-- FLASHCARD -->
+      <div id="sub-flashcard" style="display: none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="font-weight:700;" id="fcCounter">Thẻ 1/10</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" onclick="prevFlashcard()">⬅️ Trước</button>
+            <button class="btn btn-secondary" onclick="shuffleFlashcards()">🔀 Xáo trộn</button>
+            <button class="btn btn-primary" onclick="nextFlashcard()">Sau ➡️</button>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap" id="flashcardWrap" onclick="flipFlashcard()">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">NHẤN ĐỂ LẬT THẺ</span>
+              <h2 id="fcFrontText" style="font-size:1.35rem;">Thuật ngữ</h2>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span style="font-size:0.85rem; color:var(--secondary); margin-bottom:8px;">ĐÁP ÁN / GIẢI THÍCH</span>
+              <p id="fcBackText" style="font-size:1.1rem; font-weight:600;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME NHANH -->
+      <div id="sub-game" style="display: none;">
+        <div class="game-hud">
+          <span>⏱️ Thời gian: <span id="gameTime" style="color:var(--accent);">45s</span></span>
+          <span>🔥 Chuỗi đúng: <span id="gameStreak" style="color:var(--primary);">0</span></span>
+          <span>🏆 Điểm: <span id="gameScore" style="color:var(--green);">0</span></span>
+        </div>
+        <div class="timer-bar">
+          <div class="timer-fill" id="gameTimerBar"></div>
+        </div>
+
+        <div id="gameStartScreen" style="text-align:center; padding: 26px 0;">
+          <h3 style="margin-bottom:10px;">Thử thách phản xạ nhiếp ảnh trong 45 giây!</h3>
+          <p style="color:var(--muted); margin-bottom:18px;">Trả lời đúng liên tiếp để nhân điểm chuỗi (combo).</p>
+          <button class="btn btn-green" onclick="startGame()">🚀 Bắt đầu chơi</button>
+        </div>
+
+        <div id="gamePlayArea" style="display:none;">
+          <div class="question-text" id="gameQuestion"></div>
+          <div class="options-grid" id="gameOptions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: CAMERAS & ARTICLES ================= -->
+  <section id="tab-cameras" class="section">
+    <div class="card">
+      <h2>🔥 Máy ảnh mới nhất & Bài viết phân tích chuyên sâu</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">
+        Tổng hợp các dòng máy ảnh mirrorless, compact, vlog và chuyên nghiệp nổi bật giai đoạn 2024–2026 kèm đánh giá ưu/nhược điểm.
+      </p>
+
+      <div class="filter-bar" id="brandFilters">
+        <button class="chip active" onclick="filterCameras('all', this)">Tất cả</button>
+        <button class="chip" onclick="filterCameras('Sony', this)">Sony</button>
+        <button class="chip" onclick="filterCameras('Canon', this)">Canon</button>
+        <button class="chip" onclick="filterCameras('Nikon', this)">Nikon</button>
+        <button class="chip" onclick="filterCameras('Fujifilm', this)">Fujifilm</button>
+        <button class="chip" onclick="filterCameras('Lumix', this)">Lumix</button>
+        <button class="chip" onclick="filterCameras('DJI', this)">DJI / Vlog</button>
+      </div>
+
+      <div class="camera-grid" id="cameraGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>📚 Phân loại máy ảnh & Kích thước cảm biến (Sensor)</h2>
+      <div class="type-grid">
+        <div class="type-box">
+          <h4>1. Mirrorless (Không gương lật)</h4>
+          <p style="font-size:0.9rem; color:var(--muted);">Xu hướng chính hiện nay. Lấy nét mắt AI cực nhanh, quay video 4K/8K, nhẹ hơn DSLR. Phù hợp từ người mới đến chuyên nghiệp.</p>
+        </div>
+        <div class="type-box">
+          <h4>2. DSLR (Gương lật truyền thống)</h4>
+          <p style="font-size:0.9rem; color:var(--muted);">Ổn định, pin trâu, kho lens cũ giá rẻ nhưng đang dần bị Mirrorless thay thế.</p>
+        </div>
+        <div class="type-box">
+          <h4>3. Compact / Rangefinder</h4>
+          <p style="font-size:0.9rem; color:var(--muted);">Nhỏ gọn bỏ túi (như Fujifilm X100VI, Ricoh GR III, Sony RX100). Thích hợp du lịch, street photography.</p>
+        </div>
+        <div class="type-box">
+          <h4>4. Action / Vlog / Pocket</h4>
+          <p style="font-size:0.9rem; color:var(--muted);">DJI Osmo Pocket 3, GoPro Hero, Sony ZV-E10 II. Quay cầm tay chống rung, livestream, quay vlog.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px; margin-bottom:10px;">🔬 So sánh nhanh kích thước cảm biến</h3>
+      <div class="type-grid">
+        <div class="type-box">
+          <strong style="color:var(--accent);">Full-Frame (35mm)</strong>
+          <p style="font-size:0.86rem; color:var(--muted);">36×24mm – Chuyên nghiệp, xóa phông đỉnh, thiếu sáng tốt, ống kính đắt và nặng hơn.</p>
+        </div>
+        <div class="type-box">
+          <strong style="color:var(--secondary);">APS-C</strong>
+          <p style="font-size:0.86rem; color:var(--muted);">~23.5×15.6mm – Cân bằng hoàn hảo giữa giá, trọng lượng và chất lượng (Sony A6700, Fuji X-T5, Canon R50).</p>
+        </div>
+        <div class="type-box">
+          <strong style="color:var(--blue);">Micro Four Thirds (M4/3)</strong>
+          <p style="font-size:0.86rem; color:var(--muted);">17.3×13mm – Nhỏ gọn, tele xa gấp đôi, chống rung tốt (Lumix GH7, OM System).</p>
+        </div>
+        <div class="type-box">
+          <strong style="color:var(--purple);">1-inch & Nhỏ hơn</strong>
+          <p style="font-size:0.86rem; color:var(--muted);">Dùng trên máy compact cao cấp, drone, điện thoại. Tiện lợi tối đa nhưng xóa phông vật lý hạn chế.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: COMPARE ================= -->
+  <section id="tab-compare" class="section">
+    <div class="card">
+      <h2>⚖️ Công cụ so sánh máy ảnh chi tiết</h2>
+      <p style="color:var(--muted); margin-bottom:16px;">Chọn 2 mẫu máy bất kỳ để đối chiếu thông số cảm biến, lấy nét, quay video, trọng lượng và đối tượng sử dụng.</p>
+
+      <div class="compare-selectors">
+        <div>
+          <label style="font-weight:700; display:block; margin-bottom:6px;">Máy A:</label>
+          <select id="compareA" onchange="renderComparison()"></select>
+        </div>
+        <div>
+          <label style="font-weight:700; display:block; margin-bottom:6px;">Máy B:</label>
+          <select id="compareB" onchange="renderComparison()"></select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-secondary" onclick="setQuickCompare('Sony A7 IV','Canon EOS R6 Mark II')">Sony A7 IV vs Canon R6 II</button>
+        <button class="btn btn-secondary" onclick="setQuickCompare('Sony ZV-E10 II','Canon EOS R50')">ZV-E10 II vs Canon R50</button>
+        <button class="btn btn-secondary" onclick="setQuickCompare('Fujifilm X100VI','DJI Osmo Pocket 3')">X100VI vs Osmo Pocket 3</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="compare-table" id="compareTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: DATA & REPORT ================= -->
+  <section id="tab-data" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h2>📥 Xuất báo cáo học tập</h2>
+        <p style="color:var(--muted); margin:10px 0 16px;">Xem lại kết quả trắc nghiệm, flashcard và kỷ lục game nhanh.</p>
+        <div id="reportPreview" style="background:rgba(0,0,0,0.25); padding:14px; border-radius:12px; font-family:monospace; font-size:0.88rem; margin-bottom:14px; white-space:pre-wrap;"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="exportReport()">📄 Tải báo cáo (.txt)</button>
+          <button class="btn btn-secondary" onclick="exportJSONReport()">🗂️ Tải JSON</button>
+          <button class="btn btn-secondary" onclick="window.print()">🖨️ In trang</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧩 Dữ liệu tùy chỉnh (JSON)</h2>
+        <p style="color:var(--muted); margin:8px 0 10px;">Dán mảng JSON câu hỏi để thay thế bộ đề mẫu (tương thích 100% với định dạng cũ <code>q, a, c, e</code>).</p>
+        <textarea id="jsonInput" rows="7" placeholder='[{"q":"ISO cao thường làm ảnh thế nào?","a":["Sáng hơn nhưng dễ nhiễu","Tối hơn","Không đổi","Mất màu"],"c":0,"e":"ISO cao tăng độ nhạy sáng nhưng dễ tạo nhiễu."}]'></textarea>
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="loadCustomJSON()">Nạp dữ liệu</button>
+          <button class="btn btn-secondary" onclick="fillSampleJSON()">Điền JSON mẫu</button>
+          <button class="btn btn-secondary" onclick="resetDefaultQuestions()">Khôi phục bộ đề gốc</button>
+        </div>
+
+        <hr style="border-color:var(--card-border); margin:20px 0;" />
+
+        <h3>🔑 Khóa API tùy chọn (không bắt buộc)</h3>
+        <p style="color:var(--muted); font-size:0.88rem; margin:6px 0 10px;">Lưu cục bộ trên trình duyệt của bạn để dùng khi cần; học offline hoàn toàn không cần khóa.</p>
+        <input type="password" id="apiKeyInput" placeholder="Nhập API Key (nếu có)..." />
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" onclick="saveApiKey()">Lưu khóa</button>
+          <span id="apiKeyStatus" style="font-size:0.85rem; color:var(--green);"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Đã lưu!</div>
+
+<script>
+// ==================== DEFAULT QUIZ DATA (Tương thích 100% định dạng cũ) ====================
+const DEFAULT_QUESTIONS = [
+  {
+    q: "ISO cao thường làm ảnh thế nào?",
+    a: ["Sáng hơn nhưng dễ nhiễu", "Tối hơn", "Không đổi", "Mất màu"],
+    c: 0,
+    e: "ISO cao tăng độ nhạy sáng nhưng dễ tạo nhiễu hạt (noise)."
+  },
+  {
+    q: "Khẩu độ f/1.8 so với f/8 có đặc điểm gì?",
+    a: ["Ống kính mở lớn hơn, nhiều ánh sáng vào hơn và xóa phông mạnh hơn", "Ảnh tối hơn và sắc nét toàn khung", "Tốc độ màn trập bắt buộc phải chậm hơn", "Không ảnh hưởng độ sâu trường ảnh"],
+    c: 0,
+    e: "Số f càng nhỏ thì khẩu càng mở lớn, thu nhiều sáng và hậu cảnh càng mờ."
+  },
+  {
+    q: "Tốc độ màn trập 1/1000s phù hợp nhất để chụp gì?",
+    a: ["Đóng băng chuyển động nhanh như thể thao, chim bay", "Chụp phơi sáng xe cộ ban đêm", "Chụp thác nước mịn như lụa", "Chụp ảnh trong hang tối không đèn"],
+    c: 0,
+    e: "Tốc độ rất nhanh giúp bắt đứng chuyển động."
+  },
+  {
+    q: "Muốn chụp thác nước mịn như lụa, nên dùng tốc độ màn trập nào?",
+    a: ["Chậm (1/2s đến vài giây) kèm chân máy/ND filter", "1/4000s", "1/1000s", "1/500s"],
+    c: 0,
+    e: "Tốc độ chậm làm nhòe chuyển động của dòng nước tạo vẻ mượt mà."
+  },
+  {
+    q: "Hiện tượng 'quá sáng' (cháy ảnh) xảy ra khi nào?",
+    a: ["Quá nhiều ánh sáng vào cảm biến so với khả năng cân bằng", "ISO quá thấp và khẩu quá nhỏ", "Tốc độ màn trập quá nhanh trong phòng tối", "Cảm biến APS-C"],
+    c: 0,
+    e: "Thừa sáng làm vùng sáng mất chi tiết (cháy trắng)."
+  },
+  {
+    q: "Cảm biến Full-Frame có kích thước tiêu chuẩn xấp xỉ bao nhiêu?",
+    a: ["36 x 24 mm", "23.5 x 15.6 mm", "17.3 x 13 mm", "13.2 x 8.8 mm"],
+    c: 0,
+    e: "Full-frame tương đương phim 35mm truyền thống: 36x24mm."
+  },
+  {
+    q: "Cảm biến APS-C có ưu điểm nổi bật gì so với Full-Frame?",
+    a: ["Nhỏ gọn, rẻ hơn và tầm xa tele lợi hơn (crop factor)", "Xóa phông vật lý mạnh hơn ở cùng khẩu độ", "Chống nhiễu ISO tốt hơn tuyệt đối", "Luôn có độ phân giải cao hơn"],
+    c: 0,
+    e: "APS-C có hệ số crop ~1.5x (hoặc 1.6x với Canon), giúp tele vươn xa hơn và thân máy nhẹ hơn."
+  },
+  {
+    q: "Chế độ ưu tiên khẩu độ (A / Av) cho phép bạn điều khiển gì?",
+    a: ["Bạn chọn khẩu độ, máy tự tính tốc độ màn trập", "Bạn chọn tốc độ màn trập, máy tự chọn khẩu", "Máy tự quyết định mọi thứ", "Chỉ điều khiển cân bằng trắng"],
+    c: 0,
+    e: "Chế độ A/Av ưu tiên khẩu độ để kiểm soát độ sâu trường ảnh."
+  },
+  {
+    q: "Chế độ ưu tiên tốc độ màn trập (S / Tv) phù hợp khi nào?",
+    a: ["Khi chụp thể thao, con vật chuyển động cần đóng băng hoặc muốn kiểm soát nhòe", "Khi chụp tĩnh vật trên chân máy", "Khi muốn máy tự động 100%", "Khi quay phim RAW"],
+    c: 0,
+    e: "Chế độ S/Tv giúp cố định thời gian phơi sáng, máy tự điều chỉnh khẩu."
+  },
+  {
+    q: "Máy ảnh Mirrorless khác DSLR ở điểm cốt lõi nào?",
+    a: ["Không có gương lật và lăng kính quang học, dùng màn trập điện tử/cơ kèm EVF", "Không thay được ống kính", "Không quay được video", "Cảm biến luôn nhỏ hơn 1 inch"],
+    c: 0,
+    e: "Mirrorless bỏ cơ cấu gương phản xạ, giúp lấy nét và quay video vượt trội."
+  },
+  {
+    q: "Quy tắc 'tốc độ màn trập an toàn' khi cầm tay thường là?",
+    a: ["Tối thiểu bằng 1 / tiêu cự (ví dụ lens 50mm -> 1/50s hoặc nhanh hơn)", "Luôn cố định 1/10s", "Luôn là 2 giây", "Không phụ thuộc tiêu cự"],
+    c: 0,
+    e: "Dùng tốc độ >= 1/tiêu cự giúp hạn chế rung tay."
+  },
+  {
+    q: "File RAW có ưu điểm gì so với JPEG?",
+    a: ["Giữ nhiều dữ liệu gốc, dễ cứu vùng sáng/tối khi hậu kỳ", "Dung lượng nhỏ hơn nhiều", "Xem được trên mọi điện thoại không cần chuyển đổi", "Màu sắc đã đẹp sẵn không cần chỉnh"],
+    c: 0,
+    e: "RAW lưu dữ liệu thô của cảm biến, cho khả năng hậu kỳ linh hoạt."
+  },
+  {
+    q: "Ống kính nào thường được gọi là 'lens chân dung kinh điển' trên Full-Frame?",
+    a: ["85mm f/1.8 hoặc 50mm f/1.8", "16mm f/2.8 siêu rộng", "200-600mm telezoom", "Fisheye 8mm"],
+    c: 0,
+    e: "Tiêu cự 50mm–85mm cho tỷ lệ khuôn mặt tự nhiên và xóa phông đẹp."
+  },
+  {
+    q: "Chống rung IBIS (In-Body Image Stabilization) nằm ở đâu?",
+    a: ["Trong thân máy, dịch chuyển cảm biến để bù rung", "Chỉ nằm trong ống kính", "Nằm trên thẻ nhớ", "Nằm trong phần mềm máy tính"],
+    c: 0,
+    e: "IBIS ổn định cảm biến bên trong thân máy, hỗ trợ mọi ống kính gắn vào."
+  },
+  {
+    q: "Khi quay video, nguyên tắc '180 độ shutter' khuyên dùng tốc độ nào?",
+    a: ["Gấp đôi khung hình/giây (ví dụ 24fps -> 1/48s hoặc 1/50s)", "1/4000s cho mọi fps", "Luôn để 1 giây", "Tốc độ nào cũng giống nhau"],
+    c: 0,
+    e: "Tốc độ gấp đôi frame rate tạo chuyển động mượt tự nhiên như điện ảnh."
+  }
+];
+
+// ==================== FLASHCARDS ====================
+const FLASHCARDS = [
+  { front: "ISO là gì?", back: "Độ nhạy cảm biến với ánh sáng. ISO càng cao ảnh càng sáng nhưng dễ nhiễu hạt (noise)." },
+  { front: "Khẩu độ (Aperture) f/1.4 vs f/11", back: "f/1.4 mở rất to (nhiều sáng, xóa phông mạnh). f/11 mở nhỏ (ít sáng, nét sâu toàn cảnh)." },
+  { front: "Tốc độ màn trập 1/2000s", back: "Rất nhanh – đóng băng chuyển động, cần ánh sáng mạnh hoặc khẩu lớn/ISO cao." },
+  { front: "Tốc độ màn trập 1/2s", back: "Chậm – tạo vệt nhòe chuyển động, cần chân máy hoặc chống rung tốt." },
+  { front: "Quy tắc Sunny 16", back: "Trời nắng gắt: đặt khẩu f/16, tốc độ 1/ISO (ví dụ ISO 100 -> 1/100s)." },
+  { front: "Full-Frame Crop Factor", back: "1.0x – Chuẩn vàng cho ánh sáng yếu, xóa phông và góc rộng thực." },
+  { front: "APS-C Crop Factor", back: "1.5x (Sony/Nikon/Fuji) hoặc 1.6x (Canon) – Nhân tiêu cự lên để biết góc nhìn tương đương." },
+  { front: "3 yếu tố quyết định độ sâu trường ảnh (DOF)", back: "Khẩu độ, tiêu cự ống kính và khoảng cách từ máy đến chủ thể (cảm biến càng lớn DOF càng mỏng)." },
+  { front: "Sự khác biệt PDAF và Contrast AF", back: "PDAF đo lệch pha nhanh và bám vệt tốt; Contrast AF đo tương phản chính xác nhưng chậm hơn trong video." },
+  { front: "File RAW vs JPEG", back: "RAW chứa dữ liệu thô 12–14 bit cho hậu kỳ sâu; JPEG đã nén sẵn tiện chia sẻ ngay." }
+];
+
+// ==================== CAMERA DATABASE ====================
+const CAMERAS = [
+  {
+    id: "sony-a7iv",
+    name: "Sony A7 IV",
+    brand: "Sony",
+    badge: "hot",
+    badgeText: "Bán chạy nhất",
+    type: "Mirrorless Full-Frame",
+    sensor: "Full-Frame 33MP Exmor R",
+    af: "759 điểm Phase Detection + Real-time Eye AF",
+    video: "4K 60fps (Super35) / 4K 30fps 10-bit 4:2:2",
+    weight: "658g (kèm pin)",
+    price: "~52–58 triệu",
+    bestFor: "Chụp ảnh đa dụng + quay video lai (Hybrid)",
+    summary: "Chiếc máy quốc dân cho người chuyển từ crop lên Full-Frame. Cân bằng hoàn hảo giữa độ phân giải 33MP, lấy nét AI đỉnh cao và quay video 10-bit.",
+    pros: ["Lấy nét mắt người/vật cực nhạy", "Màu da đẹp, dải động rộng", "Hệ sinh thái lens E-mount cực phong phú"],
+    cons: ["Màn hình chỉ lật 1 trục", "Quay 4K60 bị crop", "Menu hơi sâu cho người mới"]
+  },
+  {
+    id: "canon-r6ii",
+    name: "Canon EOS R6 Mark II",
+    brand: "Canon",
+    badge: "pro",
+    badgeText: "Chuyên nghiệp",
+    type: "Mirrorless Full-Frame",
+    sensor: "Full-Frame 24.2MP CMOS",
+    af: "Dual Pixel CMOS AF II phủ 100%",
+    video: "4K 60fps oversampled 6K, FullHD 180fps",
+    weight: "670g",
+    price: "~58–64 triệu",
+    bestFor: "Chụp sự kiện, cưới hỏi, thể thao, thú cưng",
+    summary: "Tốc độ chụp liên tiếp 40fps điện tử, khả năng bám vệt chủ thể trong bóng tối -6.5EV cực kỳ ấn tượng.",
+    pros: ["AF bắt chủ thể cực nhanh", "Chống rung IBIS 8 stop", "Quay 4K60 không crop"],
+    cons: ["Độ phân giải 24MP hơi khiêm tốn nếu crop sâu", "Giá lens RF L đắt"]
+  },
+  {
+    id: "nikon-z6iii",
+    name: "Nikon Z6III",
+    brand: "Nikon",
+    badge: "new",
+    badgeText: "Mới nâng cấp",
+    type: "Mirrorless Full-Frame",
+    sensor: "Full-Frame 24.5MP Partially-Stacked",
+    af: "273 điểm 3D Tracking + Subject Detection",
+    video: "6K RAW 60fps, 4K 120fps, 10-bit N-Log",
+    weight: "760g",
+    price: "~55–62 triệu",
+    bestFor: "Quay phim chuyên nghiệp & chụp ảnh thể thao",
+    summary: "Cảm biến bán xếp chồng cho tốc độ đọc cực nhanh, EVF 4000 nits rực rỡ và quay 6K RAW đỉnh cao.",
+    pros: ["EVF siêu sáng 4000 nits", "Video 6K RAW 12-bit", "Màu sắc khoa học đẹp"],
+    cons: ["Nặng hơn đối thủ cùng phân khúc", "Bộ nhớ đệm RAW hơi giới hạn"]
+  },
+  {
+    id: "fuji-x100vi",
+    name: "Fujifilm X100VI",
+    brand: "Fujifilm",
+    badge: "hot",
+    badgeText: "Cháy hàng",
+    type: "Compact Rangefinder APS-C",
+    sensor: "APS-C 40.2MP X-Trans 5 HR",
+    af: "AF đo lệch pha + nhận diện chủ thể AI",
+    video: "6.2K 30fps / 4K 60fps 10-bit",
+    weight: "521g",
+    price: "~40–45 triệu (khan hiếm)",
+    bestFor: "Du lịch, street photography, chụp đời thường",
+    summary: "Thiết kế hoài cổ cực đẹp, lens 23mm f/2 cố định, 6 stop IBIS và 20 Film Simulation độc đáo.",
+    pros: ["Ngoại hình cực kỳ sang", "Màu phim Fuji không cần hậu kỳ", "Gọn nhẹ bỏ túi áo"],
+    cons: ["Không thay được ống kính", "Giá bị đẩy cao do khan hàng", "Lấy nét cận hơi chậm"]
+  },
+  {
+    id: "sony-zve10ii",
+    name: "Sony ZV-E10 II",
+    brand: "Sony",
+    badge: "vlog",
+    badgeText: "Vlog / Creator",
+    type: "Mirrorless APS-C",
+    sensor: "APS-C 26MP Exmor R",
+    af: "759 điểm AF Real-time Eye",
+    video: "4K 60fps 10-bit 4:2:2, S-Log3",
+    weight: "377g",
+    price: "~23–27 triệu",
+    bestFor: "Vlogger, YouTuber, TikToker, quay cầm tay",
+    summary: "Nâng cấp pin NP-FZ100 trâu bền, quay 4K60 10-bit và các nút bấm tối ưu cho quay một mình.",
+    pros: ["Rất nhẹ, pin cực lâu", "Lấy nét xoay vật thể sản phẩm", "Giá thành dễ tiếp cận"],
+    cons: ["Không có IBIS trong thân (dùng chống rung điện tử)", "Khe cắm thẻ đơn"]
+  },
+  {
+    id: "canon-r50",
+    name: "Canon EOS R50",
+    brand: "Canon",
+    badge: "new",
+    badgeText: "Người mới",
+    type: "Mirrorless APS-C",
+    sensor: "APS-C 24.2MP",
+    af: "Dual Pixel CMOS AF II + nhận diện động vật",
+    video: "4K 30fps (oversampled từ 6K), FullHD 120fps",
+    weight: "375g",
+    price: "~16–19 triệu",
+    bestFor: "Người mới bắt đầu, gia đình, du lịch nhẹ",
+    summary: "Nhỏ gọn, thao tác trực quan qua màn cảm ứng, màu Canon tươi tắn dễ chụp.",
+    pros: ["Giá tốt, dễ dùng", "AF theo mắt và động vật nhạy", "Quay 4K30 sắc nét"],
+    cons: ["Thiếu IBIS", "Hot shoe hạn chế", "Pin nhỏ"]
+  },
+  {
+    id: "lumix-gh7",
+    name: "Panasonic Lumix GH7",
+    brand: "Lumix",
+    badge: "pro",
+    badgeText: "Quay phim đỉnh",
+    type: "Mirrorless M4/3",
+    sensor: "Micro Four Thirds 25.2MP",
+    af: "Phase Hybrid AF mới",
+    video: "5.7K 60p ProRes RAW HQ, 4K 120p",
+    weight: "805g",
+    price: "~50–55 triệu",
+    bestFor: "Nhà làm phim độc lập, quay sự kiện chuyên nghiệp",
+    summary: "Quay ProRes RAW nội bộ, làm mát chủ động bằng quạt, chống rung AR cực ảo diệu.",
+    pros: ["Quay RAW nội bộ khủng", "Tản nhiệt quạt không lo quá nhiệt", "Hệ lens M4/3 nhỏ gọn"],
+    cons: ["Cảm biến M4/3 yếu hơn khi thiếu sáng", "Kích thước khá to"]
+  },
+  {
+    id: "dji-pocket3",
+    name: "DJI Osmo Pocket 3",
+    brand: "DJI",
+    badge: "vlog",
+    badgeText: "Quay cầm tay",
+    type: "Pocket Gimbal Camera",
+    sensor: "1-inch CMOS 20MP",
+    af: "Toàn điểm lấy nét nhanh",
+    video: "4K 60fps / 4K 120fps, Rotate 2-inch OLED",
+    weight: "179g",
+    price: "~12–15 triệu",
+    bestFor: "Du lịch, vlog cầm tay, quay đồ ăn, đời thường",
+    summary: "Gimbal 3 trục tích hợp trong lòng bàn tay + cảm biến 1 inch, màn xoay ngang 2 inch cực nét.",
+    pros: ["Chống rung cơ học 3 trục tuyệt đối", "Nhỏ như hộp sữa", "Quay đêm 1-inch tốt"],
+    cons: ["Không thay lens", "Bộ phận gimbal cần bảo quản nhẹ nhàng"]
+  }
+];
+
+// ==================== STATE ====================
+let questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+let currentQ = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let fcIndex = 0;
+let fcFlippedSet = new Set();
+let gameTimer = null;
+let gameTimeLeft = 45;
+let gameScore = 0;
+let gameStreak = 0;
+let gameCurrentQ = null;
+let gameLocked = false;
+
+// ==================== INITIALIZATION ====================
+window.addEventListener("DOMContentLoaded", () => {
+  // Load theme
+  const savedTheme = localStorage.getItem("cm_theme") || "dark";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeToggle").textContent = savedTheme === "dark" ? "🌙" : "☀️";
+
+  // Load API key
+  const savedKey = localStorage.getItem("cm_api_key") || "";
+  if (savedKey) {
+    document.getElementById("apiKeyInput").value = savedKey;
+    document.getElementById("apiKeyStatus").textContent = "✅ Đã lưu khóa trên máy";
+  }
+
+  // Load high score
+  const high = Number(localStorage.getItem("cm_game_high") || 0);
+  document.getElementById("statGameHigh").textContent = high;
+  const savedScore = localStorage.getItem("cm_quiz_score");
+  if (savedScore) document.getElementById("statScore").textContent = savedScore + "%";
+
+  renderQuiz();
+  renderFlashcard();
+  renderCameras("all");
+  initCompareSelects();
+  renderComparison();
+  updateReportPreview();
+  updateSimulator();
+});
+
+// ==================== NAVIGATION ====================
+function switchTab(tabId) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabId);
+  });
+  if (tabId === "data") updateReportPreview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchSub(sub) {
+  ["quiz", "flashcard", "game"].forEach(k => {
+    document.getElementById("sub-" + k).style.display = k === sub ? "block" : "none";
+  });
+  document.querySelectorAll(".sub-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.sub === sub);
+  });
+  if (sub !== "game" && gameTimer) stopGame();
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("cm_theme", next);
+  document.getElementById("themeToggle").textContent = next === "dark" ? "🌙" : "☀️";
+}
+
+// ==================== EXPOSURE SIMULATOR ====================
+function updateSimulator() {
+  const iso = Number(document.getElementById("simISO").value);
+  const aperture = Number(document.getElementById("simAperture").value);
+  const shutterVal = Number(document.getElementById("simShutter").value);
+
+  // Convert shutter slider (1..100) to seconds roughly from 1/2000 to 1/4
+  const shutterSeconds = 1 / (Math.pow(1.08, shutterVal) * 8);
+  const shutterText = shutterSeconds >= 0.5
+    ? (1 / shutterSeconds).toFixed(1) + "s"
+    : "1/" + Math.round(1 / shutterSeconds) + "s";
+
+  document.getElementById("valISO").textContent = "ISO " + iso;
+  document.getElementById("valAperture").textContent = "f/" + aperture;
+  document.getElementById("valShutter").textContent = shutterText;
+
+  // Compute exposure brightness
+  const isoFactor = Math.log2(iso / 100);
+  const apertureFactor = Math.log2((aperture * aperture) / (2.8 * 2.8)) * 1.15;
+  const shutterFactor = (60 - shutterVal) * 0.065;
+  const evDelta = isoFactor - apertureFactor + shutterFactor;
+
+  const brightness = Math.max(0.22, Math.min(1.65, 1 + evDelta * 0.16));
+  const blurPx = Math.max(0, (60 - shutterVal) * 0.12);
+  const sunScale = Math.max(0.75, Math.min(2.1, 2.2 / Math.sqrt(aperture)));
+  const noiseOpacity = Math.max(0, Math.min(0.55, (Math.log2(iso / 100) - 3) * 0.09));
+
+  const stage = document.getElementById("simStage");
+  stage.style.filter = `brightness(${brightness.toFixed(2)})`;
+
+  const sun = document.getElementById("simSun");
+  sun.style.transform = `scale(${sunScale.toFixed(2)})`;
+  sun.style.filter = aperture <= 2.8 ? "blur(2px)" : "blur(0px)";
+
+  const runner = document.getElementById("simRunner");
+  runner.style.filter = blurPx > 0.5 ? `blur(${Math.min(8, blurPx).toFixed(1)}px)` : "none";
+
+  document.getElementById("simNoise").style.opacity = noiseOpacity.toFixed(2);
+
+  const badge = document.getElementById("simBadge");
+  if (brightness > 1.35) {
+    badge.textContent = "⚠️ Quá sáng / Cháy ảnh";
+    badge.style.color = "#fca5a5";
+  } else if (brightness < 0.55) {
+    badge.textContent = "🌑 Thiếu sáng / Tối";
+    badge.style.color = "#93c5fd";
+  } else if (noiseOpacity > 0.22) {
+    badge.textContent = "✨ Đủ sáng nhưng nhiễu ISO cao";
+    badge.style.color = "#feca57";
+  } else {
+    badge.textContent = "Phơi sáng chuẩn ✅";
+    badge.style.color = "#86efac";
+  }
+}
+
+// ==================== QUIZ ====================
+function renderQuiz() {
+  if (!questions.length) return;
+  if (currentQ >= questions.length) currentQ = questions.length - 1;
+  const q = questions[currentQ];
+
+  document.getElementById("quizCounter").textContent = `Câu ${currentQ + 1}/${questions.length}`;
+  document.getElementById("quizProgress").style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+  document.getElementById("quizQuestion").textContent = q.q;
+
+  const optionsEl = document.getElementById("quizOptions");
+  optionsEl.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E", "F"];
+
+  q.a.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span><b>${letters[idx]}.</b> ${escapeHtml(opt)}</span><span class="mark"></span>`;
+
+    if (userAnswers[currentQ] !== null) {
+      btn.disabled = true;
+      if (idx === q.c) {
+        btn.classList.add("correct");
+        btn.querySelector(".mark").textContent = "✅";
+      } else if (idx === userAnswers[currentQ]) {
+        btn.classList.add("wrong");
+        btn.querySelector(".mark").textContent = "❌";
+      }
+    } else {
+      btn.onclick = () => selectAnswer(idx);
+    }
+    optionsEl.appendChild(btn);
+  });
+
+  const expBox = document.getElementById("quizExplanation");
+  if (userAnswers[currentQ] !== null && q.e) {
+    expBox.classList.add("show");
+    document.getElementById("quizExpText").textContent = q.e;
+  } else {
+    expBox.classList.remove("show");
+  }
+
+  const answered = userAnswers.filter(a => a !== null).length;
+  const correct = userAnswers.filter((a, i) => a !== null && a === questions[i].c).length;
+  document.getElementById("quizScoreLive").textContent = `Đúng: ${correct}/${answered}`;
+  updateStats();
+}
+
+function selectAnswer(idx) {
+  if (userAnswers[currentQ] !== null) return;
+  userAnswers[currentQ] = idx;
+  renderQuiz();
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuiz();
+  } else {
+    showToast("🎉 Bạn đã hoàn thành tất cả câu hỏi!");
+    updateReportPreview();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuiz();
+  }
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  renderQuiz();
+  showToast("Đã làm mới bài trắc nghiệm!");
+}
+
+function updateStats() {
+  document.getElementById("statBankCount").textContent = questions.length;
+  const answered = userAnswers.filter(a => a !== null).length;
+  const correct = userAnswers.filter((a, i) => a !== null && a === questions[i].c).length;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById("statScore").textContent = pct + "%";
+  localStorage.setItem("cm_quiz_score", pct);
+  document.getElementById("statCardsLearned").textContent = `${fcFlippedSet.size}/${FLASHCARDS.length}`;
+}
+
+// ==================== FLASHCARDS ====================
+function renderFlashcard() {
+  const wrap = document.getElementById("flashcardWrap");
+  wrap.classList.remove("flipped");
+  const card = FLASHCARDS[fcIndex];
+  document.getElementById("fcCounter").textContent = `Thẻ ${fcIndex + 1}/${FLASHCARDS.length}`;
+  document.getElementById("fcFrontText").textContent = card.front;
+  document.getElementById("fcBackText").textContent = card.back;
+}
+
+function flipFlashcard() {
+  const wrap = document.getElementById("flashcardWrap");
+  wrap.classList.toggle("flipped");
+  fcFlippedSet.add(fcIndex);
+  updateStats();
+}
+
+function nextFlashcard() {
+  fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  FLASHCARDS.sort(() => Math.random() - 0.5);
+  fcIndex = 0;
+  renderFlashcard();
+  showToast("🔀 Đã xáo trộn bộ thẻ!");
+}
+
+// ==================== QUICK GAME ====================
+function startGame() {
+  document.getElementById("gameStartScreen").style.display = "none";
+  document.getElementById("gamePlayArea").style.display = "block";
+  gameTimeLeft = 45;
+  gameScore = 0;
+  gameStreak = 0;
+  gameLocked = false;
+  updateGameHUD();
+
+  if (gameTimer) clearInterval(gameTimer);
+  gameTimer = setInterval(() => {
+    gameTimeLeft -= 0.25;
+    if (gameTimeLeft <= 0) {
+      gameTimeLeft = 0;
+      updateGameHUD();
+      stopGame();
+    } else {
+      updateGameHUD();
+    }
+  }, 250);
+
+  nextGameQuestion();
+}
+
+function updateGameHUD() {
+  document.getElementById("gameTime").textContent = Math.ceil(gameTimeLeft) + "s";
+  document.getElementById("gameStreak").textContent = gameStreak;
+  document.getElementById("gameScore").textContent = gameScore;
+  document.getElementById("gameTimerBar").style.width = `${(gameTimeLeft / 45) * 100}%`;
+}
+
+function nextGameQuestion() {
+  gameLocked = false;
+  const idx = Math.floor(Math.random() * questions.length);
+  gameCurrentQ = questions[idx];
+  document.getElementById("gameQuestion").textContent = gameCurrentQ.q;
+
+  const optsEl = document.getElementById("gameOptions");
+  optsEl.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  gameCurrentQ.a.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span><b>${letters[i]}.</b> ${escapeHtml(opt)}</span>`;
+    btn.onclick = () => handleGameAnswer(i, btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function handleGameAnswer(idx, btn) {
+  if (gameLocked) return;
+  gameLocked = true;
+
+  if (idx === gameCurrentQ.c) {
+    gameStreak++;
+    gameScore += 10 * Math.min(3, 1 + Math.floor(gameStreak / 3));
+    btn.classList.add("correct");
+  } else {
+    gameStreak = 0;
+    btn.classList.add("wrong");
+  }
+  updateGameHUD();
+
+  setTimeout(() => {
+    if (gameTimeLeft > 0) nextGameQuestion();
+  }, 320);
+}
+
+function stopGame() {
+  if (gameTimer) clearInterval(gameTimer);
+  gameTimer = null;
+  document.getElementById("gamePlayArea").style.display = "none";
+  document.getElementById("gameStartScreen").style.display = "block";
+
+  const high = Number(localStorage.getItem("cm_game_high") || 0);
+  if (gameScore > high) {
+    localStorage.setItem("cm_game_high", gameScore);
+    document.getElementById("statGameHigh").textContent = gameScore;
+    showToast(`🏆 Kỷ lục mới: ${gameScore} điểm!`);
+  } else {
+    showToast(`⏰ Hết giờ! Điểm của bạn: ${gameScore}`);
+  }
+  updateReportPreview();
+}
+
+// ==================== CAMERAS & FILTER ====================
+function renderCameras(brand) {
+  const grid = document.getElementById("cameraGrid");
+  grid.innerHTML = "";
+  const list = brand === "all" ? CAMERAS : CAMERAS.filter(c => c.brand === brand);
+
+  list.forEach(cam => {
+    const card = document.createElement("div");
+    card.className = "camera-card";
+    card.innerHTML = `
+      <div>
+        <span class="badge badge-${cam.badge}">${cam.badgeText}</span>
+        <h3 style="font-size:1.18rem; margin-bottom:4px;">${cam.name}</h3>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">${cam.type} • ${cam.price}</div>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:8px;">${cam.summary}</p>
+        <div class="spec-pills">
+          <span class="spec-pill">📷 ${cam.sensor}</span>
+          <span class="spec-pill">🎬 ${cam.video.split(',')[0]}</span>
+          <span class="spec-pill">⚖️ ${cam.weight}</span>
+        </div>
+        <div style="font-size:0.86rem; margin-top:6px;"><b>🎯 Phù hợp:</b> ${cam.bestFor}</div>
+        <div class="pros-cons">
+          <div class="pros"><b>+ Ưu:</b> ${cam.pros[0]}</div>
+          <div class="cons"><b>- Nhược:</b> ${cam.cons[0]}</div>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.82rem;" onclick="setQuickCompareById('${cam.id}')">⚖️ Đem so sánh</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterCameras(brand, el) {
+  document.querySelectorAll("#brandFilters .chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderCameras(brand);
+}
+
+// ==================== COMPARISON ====================
+function initCompareSelects() {
+  const aSel = document.getElementById("compareA");
+  const bSel = document.getElementById("compareB");
+  aSel.innerHTML = "";
+  bSel.innerHTML = "";
+
+  CAMERAS.forEach((c, i) => {
+    aSel.innerHTML += `<option value="${c.id}" ${i === 0 ? "selected" : ""}>${c.name} (${c.brand})</option>`;
+    bSel.innerHTML += `<option value="${c.id}" ${i === 1 ? "selected" : ""}>${c.name} (${c.brand})</option>`;
+  });
+}
+
+function setQuickCompare(nameA, nameB) {
+  const a = CAMERAS.find(c => c.name === nameA);
+  const b = CAMERAS.find(c => c.name === nameB);
+  if (a) document.getElementById("compareA").value = a.id;
+  if (b) document.getElementById("compareB").value = b.id;
+  renderComparison();
+  switchTab("compare");
+}
+
+function setQuickCompareById(id) {
+  document.getElementById("compareA").value = id;
+  // Choose another camera automatically
+  const other = CAMERAS.find(c => c.id !== id);
+  if (other) document.getElementById("compareB").value = other.id;
+  renderComparison();
+  switchTab("compare");
+}
+
+function renderComparison() {
+  const aId = document.getElementById("compareA").value;
+  const bId = document.getElementById("compareB").value;
+  const a = CAMERAS.find(c => c.id === aId) || CAMERAS[0];
+  const b = CAMERAS.find(c => c.id === bId) || CAMERAS[1];
+
+  const table = document.getElementById("compareTable");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Tiêu chí</th>
+        <th>${a.name}</th>
+        <th>${b.name}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Phân khúc</b></td>
+        <td>${a.type}</td>
+        <td>${b.type}</td>
+      </tr>
+      <tr>
+        <td><b>Cảm biến</b></td>
+        <td>${a.sensor}</td>
+        <td>${b.sensor}</td>
+      </tr>
+      <tr>
+        <td><b>Lấy nét (AF)</b></td>
+        <td>${a.af}</td>
+        <td>${b.af}</td>
+      </tr>
+      <tr>
+        <td><b>Quay video</b></td>
+        <td>${a.video}</td>
+        <td>${b.video}</td>
+      </tr>
+      <tr>
+        <td><b>Trọng lượng</b></td>
+        <td>${a.weight}</td>
+        <td>${b.weight}</td>
+      </tr>
+      <tr>
+        <td><b>Giá tham khảo</b></td>
+        <td>${a.price}</td>
+        <td>${b.price}</td>
+      </tr>
+      <tr>
+        <td><b>Phù hợp nhất</b></td>
+        <td>${a.bestFor}</td>
+        <td>${b.bestFor}</td>
+      </tr>
+      <tr>
+        <td><b>Ưu điểm chính</b></td>
+        <td class="win">${a.pros.join("; ")}</td>
+        <td class="win">${b.pros.join("; ")}</td>
+      </tr>
+      <tr>
+        <td><b>Hạn chế</b></td>
+        <td style="color:#fca5a5;">${a.cons.join("; ")}</td>
+        <td style="color:#fca5a5;">${b.cons.join("; ")}</td>
+      </tr>
+    </tbody>
+  `;
+}
+
+// ==================== CUSTOM JSON & API KEY ====================
+function fillSampleJSON() {
+  document.getElementById("jsonInput").value = JSON.stringify(DEFAULT_QUESTIONS.slice(0, 3), null, 2);
+}
+
+function loadCustomJSON() {
+  const raw = document.getElementById("jsonInput").value.trim();
+  if (!raw) {
+    showToast("⚠️ Vui lòng dán JSON trước!");
+    return;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.length) {
+      throw new Error("JSON phải là mảng câu hỏi không rỗng");
+    }
+    parsed.forEach((item, idx) => {
+      if (!item.q || !Array.isArray(item.a) || typeof item.c !== "number") {
+        throw new Error(`Câu ${idx + 1} sai cấu trúc (cần q, a[], c)`);
+      }
+    });
+    questions = parsed;
+    userAnswers = new Array(questions.length).fill(null);
+    currentQ = 0;
+    renderQuiz();
+    showToast(`✅ Đã nạp ${questions.length} câu hỏi tùy chỉnh!`);
+    switchTab("learn");
+  } catch (err) {
+    alert("Lỗi JSON: " + err.message);
+  }
+}
+
+function resetDefaultQuestions() {
+  questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+  userAnswers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  renderQuiz();
+  showToast("🔄 Đã khôi phục bộ 15 câu hỏi gốc!");
+}
+
+function saveApiKey() {
+  const key = document.getElementById("apiKeyInput").value.trim();
+  if (!key) {
+    localStorage.removeItem("cm_api_key");
+    document.getElementById("apiKeyStatus").textContent = "Đã xóa khóa";
+    showToast("Đã xóa khóa API");
+    return;
+  }
+  localStorage.setItem("cm_api_key", key);
+  document.getElementById("apiKeyStatus").textContent = "✅ Đã lưu khóa trên máy";
+  showToast("🔑 Đã lưu khóa API!");
+}
+
+// ==================== EXPORT REPORT ====================
+function getReportText() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  const correct = userAnswers.filter((a, i) => a !== null && a === questions[i].c).length;
+  const pct = answered ? Math.round((correct / answered) * 100) : 0;
+  const gameHigh = localStorage.getItem("cm_game_high") || 0;
+
+  return [
+    "=== BÁO CÁO HỌC MÁY ẢNH – CAMERAMASTER PRO ===",
+    "Thời gian: " + new Date().toLocaleString("vi-VN"),
+    `Trắc nghiệm: Đúng ${correct}/${answered} câu (${pct}%) trên tổng ${questions.length} câu`,
+    `Flashcard: Đã lật ${fcFlippedSet.size}/${FLASHCARDS.length} thẻ`,
+    `Game nhanh kỷ lục: ${gameHigh} điểm`,
+    "",
+    "Lời khuyên: " + (pct >= 80
+      ? "Bạn nắm rất vững nguyên lý phơi sáng! Hãy thử thực hành chụp chế độ M (Manual)."
+      : "Nên ôn lại Flashcard về ISO, Khẩu độ và Tốc độ màn trập rồi thử lại trắc nghiệm.")
+  ].join("\n");
+}
+
+function updateReportPreview() {
+  const el = document.getElementById("reportPreview");
+  if (el) el.textContent = getReportText();
+}
+
+function exportReport() {
+  const text = getReportText();
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bao-cao-hoc-may-anh.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("📥 Đã tải báo cáo (.txt)!");
+}
+
+function exportJSONReport() {
+  const data = {
+    timestamp: new Date().toISOString(),
+    quizTotal: questions.length,
+    quizAnswered: userAnswers.filter(a => a !== null).length,
+    quizCorrect: userAnswers.filter((a, i) => a !== null && a === questions[i].c).length,
+    flashcardsFlipped: fcFlippedSet.size,
+    gameHighScore: Number(localStorage.getItem("cm_game_high") || 0)
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bao-cao-hoc-may-anh.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("🗂️ Đã tải báo cáo JSON!");
+}
+
+// ==================== HELPERS ====================
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2400);
+}
+</script>
+</body>
+</html>
